@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أسرة يارين — تأكيد البريد</title>
+<style>
+  :root { --blue:#0B3FA0; --orange:#F28C28; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         font-family: system-ui, "Segoe UI", Tahoma, sans-serif; padding:20px;
+         background: linear-gradient(160deg, #FFFFFF 0%, #D6E4FA 60%, #FFE3C4 100%); color:#1F2933; }
+  .card { background:#fff; border-radius:24px; padding:32px 24px; max-width:420px; width:100%;
+          text-align:center; box-shadow:0 10px 30px rgba(11,63,160,.18); }
+  .icon { width:84px; height:84px; border-radius:50%; margin:0 auto 16px; display:flex;
+          align-items:center; justify-content:center; font-size:44px; color:#fff;
+          background: linear-gradient(135deg, var(--blue), var(--orange)); }
+  h1 { margin:0 0 10px; font-size:22px; color:var(--blue); }
+  p  { margin:6px 0; line-height:1.8; font-size:16px; }
+  .en { color:#52606D; font-size:14px; direction:ltr; }
+  .err .icon { background:#C0392B; }
+  .err h1 { color:#C0392B; }
+</style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="icon" id="icon">✓</div>
+    <h1 id="title">تم تأكيد بريدك الإلكتروني</h1>
+    <p id="msg">يمكنك الآن العودة إلى تطبيق «أسرة يارين» وتسجيل الدخول.</p>
+    <p class="en" id="en">Your email is confirmed. Go back to the Yarain app and sign in.</p>
+  </div>
+<script>
+  // إن كان الرابط منتهي الصلاحية يضيف Supabase الخطأ بعد علامة #
+  if (/error/i.test(location.hash)) {
+    document.getElementById('card').classList.add('err');
+    document.getElementById('icon').textContent = '!';
+    document.getElementById('title').textContent = 'تعذّر تأكيد البريد';
+    document.getElementById('msg').textContent = 'الرابط منتهي الصلاحية أو مستعمل. افتح التطبيق واطلب رابطًا جديدًا أو أعد التسجيل.';
+    document.getElementById('en').textContent = 'The link is expired or already used. Open the app and request a new one.';
+  }
+</script>
+</body>
+</html>
